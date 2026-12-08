@@ -60,7 +60,17 @@ public class CursorManager : MonoBehaviour
     {
         if (cursorCanvas == null) return;
 
-        cursorImage.transform.position = Input.mousePosition;
+        Vector3 mousePos = Input.mousePosition;
+
+        // 无效时保留上一帧的位置，其他逻辑继续执行。
+        if (!float.IsNaN(mousePos.x) &&
+            !float.IsNaN(mousePos.y) &&
+            !float.IsInfinity(mousePos.x) &&
+            !float.IsInfinity(mousePos.y))
+        {
+            cursorImage.transform.position =
+                new Vector3(mousePos.x, mousePos.y, 0f);
+        }
 
         if (!InteractWithUI() && cursorEnable)
         {
